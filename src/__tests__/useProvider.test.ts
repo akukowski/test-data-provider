@@ -18,7 +18,7 @@ describe('useProvider', () => {
     useProvider(values, callbackFunction);
 
     // Assert
-    expect(callbackFunction).not.toBeCalled();
+    expect(callbackFunction).not.toHaveBeenCalled();
   });
 
   test('one call function when one item', () => {
@@ -33,7 +33,7 @@ describe('useProvider', () => {
     useProvider(values, callbackFunction);
 
     // Assert
-    expect(callbackFunction).toBeCalled();
+    expect(callbackFunction).toHaveBeenCalled();
     expactCallParams(callbackFunction).toEqual([firstElement]);
   });
 
@@ -52,7 +52,7 @@ describe('useProvider', () => {
     useProvider(values, callbackFunction);
 
     // Assert
-    expect(callbackFunction).toBeCalledTimes(2);
+    expect(callbackFunction).toHaveBeenCalledTimes(2);
     expactCallParams(callbackFunction).toEqual([firstElement, secondElement]);
   });
 });
